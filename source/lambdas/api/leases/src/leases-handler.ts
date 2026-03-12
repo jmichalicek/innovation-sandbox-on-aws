@@ -889,6 +889,19 @@ async function terminateLeaseHandler(
     });
   }
 
+  if (isUserNotAllowedByEmail(context.user, lease.userEmail)) {
+    throw createHttpJSendError({
+      statusCode: 403,
+      data: {
+        errors: [
+          {
+            message: "You are not allowed to terminate this lease.",
+          },
+        ],
+      },
+    });
+  }
+
   if (!isMonitoredLease(lease)) {
     throw createHttpJSendError({
       statusCode: 409,
